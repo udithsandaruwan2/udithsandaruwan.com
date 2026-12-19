@@ -4,14 +4,6 @@ import { Briefcase, GraduationCap } from 'lucide-react';
 const Experience = () => {
     const experiences = [
         {
-            title: 'Transformation & AI Engineer',
-            company: 'Seylan Bank PLC',
-            period: 'Sep 2026 - Present',
-            type: 'work',
-            description: 'Driving digital transformation and AI initiatives across banking workflows, collaborating with teams to design automation opportunities, improve process efficiency, and deliver practical technology solutions.',
-            skills: ['AI', 'Digital Transformation', 'Automation', 'Problem Solving', 'Banking Domain', 'Team Collaboration']
-        },
-        {
             title: 'CTO',
             company: 'SEBS (PVT) LTD',
             period: 'Aug 2026 - Present',
@@ -24,7 +16,7 @@ const Experience = () => {
         {
             title: 'Transformation & AI Engineer Intern',
             company: 'Seylan Bank PLC',
-            period: 'Apr 2026 - Aug 2026',
+            period: 'Apr 2026 - Oct 2026',
             type: 'work',
             description: 'Supported digital transformation and AI initiatives across banking workflows, collaborating with teams to explore automation opportunities, improve process efficiency, and help deliver practical technology solutions.',
             skills: ['AI', 'Digital Transformation', 'Automation', 'Problem Solving', 'Banking Domain', 'Team Collaboration']

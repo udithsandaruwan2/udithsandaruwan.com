@@ -44,6 +44,7 @@ G0 and G1 drafts are ready and proposed together. No product code until G4 is ap
 
 | Date | Decision | ADR |
 |---|---|---|
+| 2026-12-19 | Owner requested content updates and small refinements directly, ahead of G4, and approved release to `main` | — |
 | 2026-12-19 | DevOpt 1.5.0 added to the existing site; site stays at the repo root | — |
 
 ## Next action
