@@ -21,7 +21,7 @@ const Hero = () => {
     <section className="hero" ref={ref}>
       <motion.div className="hero-image" style={{ y }}>
         <div className="fill hero-settle">
-          <Portrait slot="hero" mobileSlot="hero-mobile" alt="Udith Sandaruwan in a dark suit, lit from the right by red light" eager />
+          <Portrait slot="hero" mobileSlot="hero-mobile" alt="Udith Sandaruwan in a dark suit, sitting in a teal armchair with a glass of tea" />
         </div>
       </motion.div>
       <div className="hero-shade" aria-hidden="true" />

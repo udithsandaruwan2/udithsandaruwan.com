@@ -15,7 +15,7 @@ const About = () => (
           <p><a className="underlined" href={profile.cv} target="_blank" rel="noopener noreferrer">Read my CV</a></p>
         </div>
       </div>
-      <Portrait slot="about" alt="Portrait of Udith Sandaruwan" className="about-portrait" eager />
+      <Portrait slot="about" alt="Portrait of Udith Sandaruwan" className="about-portrait" />
     </section>
 
     <section className="career wrap">
@@ -36,7 +36,7 @@ const About = () => (
 
     {portraits.teaching && (
       <div className="wrap">
-        <img className="wide-shot" src={portraits.teaching} alt="Udith teaching at a whiteboard" loading="lazy" />
+        <img className="wide-shot" src={portraits.teaching} alt="Udith teaching at a blackboard" loading="lazy" />
       </div>
     )}
 
