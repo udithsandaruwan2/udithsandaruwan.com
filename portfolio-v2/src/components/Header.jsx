@@ -2,8 +2,30 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { profile, socials } from '../data/profile';
 
-const hour = new Date().getHours();
-const greeting = hour < 12 ? 'Good morning!' : hour < 18 ? 'Good afternoon!' : 'Good evening!';
+// Uses the visitor's own clock: morning from 5:00, afternoon from 12:00, evening from 17:00.
+const greetingNow = () => {
+  const hour = new Date().getHours();
+  if (hour >= 5 && hour < 12) return 'Good morning!';
+  if (hour >= 12 && hour < 17) return 'Good afternoon!';
+  return 'Good evening!';
+};
+
+// Keeps the greeting right while the page stays open, and when a visitor comes back to the tab.
+const useGreeting = () => {
+  const [greeting, setGreeting] = useState(greetingNow);
+
+  useEffect(() => {
+    const update = () => setGreeting(greetingNow());
+    const timer = setInterval(update, 30_000);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
+
+  return greeting;
+};
 
 const pages = [
   { to: '/', label: 'Index' },
@@ -13,6 +35,7 @@ const pages = [
 
 const Header = () => {
   const [open, setOpen] = useState(false);
+  const greeting = useGreeting();
 
   useEffect(() => {
     if (!open) return undefined;
