@@ -204,3 +204,12 @@ MIT
 
 **Note**: This is a frontend implementation. For a complete application, integrate with a backend API.
 
+
+## Project process (DevOpt)
+
+This repo uses [DevOpt](https://devopt.udithsandaruwan.com) to guide AI-assisted work. Start with `AGENTS.md`, then `project/STATE.md`.
+
+```bash
+./scripts/doctor.sh                 # validate the setup
+./scripts/context-pack.sh --list    # files to load per task type
+```

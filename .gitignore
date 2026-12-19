@@ -2,3 +2,42 @@ node_modules
 build
 # Snyk Security Extension - AI Rules (auto-generated)
 .github/instructions/snyk_rules.instructions.md
+
+# --- DevOpt ---
+# dist/ is deliberately not ignored: this repo commits its build.
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Dependencies and build output
+out/
+target/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.cache/
+coverage/
+.turbo/
+.netlify/
+
+# Agent scratch space
+.agents/.cache/
+project/handoffs/*.local.md
+.apf-backup-*/
+
+# Graphify knowledge graph (rebuild with: graphify update .)
+graphify-out/
+
+# IDE (adapters are generated and committed; local IDE state is not)
+.idea/
+.vscode/
+*.swp
