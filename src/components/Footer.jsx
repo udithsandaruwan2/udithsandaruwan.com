@@ -9,7 +9,7 @@ const Footer = () => {
                     <div>
                         <h3 className="text-white font-bold text-base md:text-lg mb-3 md:mb-4">Udith Sandaruwan</h3>
                         <p className="text-gray-400 text-sm md:text-base mb-3 md:mb-4 leading-relaxed">
-                            Full Stack Developer & Software Engineer. I am a highly motivated and versatile individual, always eager to embrace new challenges and opportunities.
+                            Full Stack Developer & Software Engineer. I build web platforms for Sri Lankan businesses and teach software engineering.
                         </p>
                     </div>
 

@@ -1,12 +1,13 @@
 import { motion } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
 
+const getInitials = (name) => name.split(' ').map((part) => part[0]).join('');
+
 const Testimonials = () => {
     const testimonials = [
         {
             name: 'Sanuja Sithnula',
             role: 'Student – Computing Batch',
-            image: '👨‍💻',
             rating: 5,
             text: 'Thank you for giving valuable information. Good luck and all the best, brother.',
             course: 'Software Engineering'
@@ -14,7 +15,6 @@ const Testimonials = () => {
         {
             name: 'Bathika Bulathsinhala',
             role: 'Student – Computing Batch',
-            image: '👨‍🎓',
             rating: 5,
             text: 'All the information you gave us today was extremely valuable for my future career. Thank you so much for everything you taught us. I didn\'t have any questions since everything was clearly described. I will definitely be using all the tools you provided today.',
             course: 'Software Engineering'
@@ -22,7 +22,6 @@ const Testimonials = () => {
         {
             name: 'Senuni Tharuka',
             role: 'Student – Computing Batch',
-            image: '👩‍💻',
             rating: 5,
             text: 'You can be a good lecturer!!! Thank you so much 🌚',
             course: 'Software Engineering'
@@ -30,7 +29,6 @@ const Testimonials = () => {
         {
             name: 'Sandevni Rehansa',
             role: 'Student – Computing Batch (Diploma – NIBM)',
-            image: '👩‍🎓',
             rating: 5,
             text: 'The session was very informative and helpful as a student who\'s starting to grow in the path of Software Engineering. Thank you so much, sir, for taking your time today and guiding us through the induction to Software Engineering. Hope to learn more from you in the future.',
             course: 'Software Engineering'
@@ -38,7 +36,6 @@ const Testimonials = () => {
         {
             name: 'Sethumi Subasinghe',
             role: 'Student – Computing Batch',
-            image: '👩‍💼',
             rating: 5,
             text: 'I didn\'t understand this lesson at first, but the second time I understood. Thank you, I understand very well ☺️',
             course: 'Software Engineering'
@@ -46,7 +43,6 @@ const Testimonials = () => {
         {
             name: 'Chanuka Chamod',
             role: 'Student – Computing Batch',
-            image: '👨‍💼',
             rating: 5,
             text: 'A good teacher! Teaches everything that we need to know. A very kind demonstrator. ❤️',
             course: 'Software Engineering'
@@ -104,8 +100,8 @@ const Testimonials = () => {
 
                                 {/* Author */}
                                 <div className="flex items-center gap-4 pt-4 border-t border-dark-border">
-                                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center text-2xl">
-                                        {testimonial.image}
+                                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center text-base font-semibold text-white" aria-hidden="true">
+                                        {getInitials(testimonial.name)}
                                     </div>
                                     <div>
                                         <h4 className="text-white font-semibold">{testimonial.name}</h4>

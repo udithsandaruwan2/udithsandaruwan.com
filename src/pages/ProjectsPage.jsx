@@ -209,13 +209,22 @@ const ProjectsPage = () => {
 
                                                 {isLive ? (
                                                     <div className="relative flex-1 min-h-[180px] bg-black">
-                                                        <iframe
-                                                            title={`${project.title} preview`}
-                                                            src={project.demo}
-                                                            className="absolute inset-0 h-full w-full border-0 pointer-events-none"
-                                                            loading="lazy"
-                                                            sandbox="allow-scripts allow-same-origin"
-                                                        />
+                                                        {project.preview ? (
+                                                            <img
+                                                                src={project.preview}
+                                                                alt={`${project.title} preview`}
+                                                                className="absolute inset-0 h-full w-full object-cover object-top"
+                                                                loading="lazy"
+                                                            />
+                                                        ) : (
+                                                            <iframe
+                                                                title={`${project.title} preview`}
+                                                                src={project.demo}
+                                                                className="absolute inset-0 h-full w-full border-0 pointer-events-none"
+                                                                loading="lazy"
+                                                                sandbox="allow-scripts allow-same-origin"
+                                                            />
+                                                        )}
                                                         <a
                                                             href={project.demo}
                                                             target="_blank"
