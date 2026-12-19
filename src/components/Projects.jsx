@@ -34,9 +34,20 @@ const Projects = () => {
                                 className="group"
                             >
                                 <div className="h-full bg-gradient-to-br from-dark-card to-black border border-dark-border rounded-xl p-6 hover:border-white/20 transition-all duration-300 transform hover:-translate-y-2">
-                                    <div className={`w-16 h-16 rounded-lg bg-gradient-to-br ${project.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                                        <Icon className="h-8 w-8 text-white" />
-                                    </div>
+                                    {project.preview ? (
+                                        <div className="aspect-[16/10] mb-6 overflow-hidden rounded-lg border border-white/10">
+                                            <img
+                                                src={project.preview}
+                                                alt={`${project.title} home page`}
+                                                loading="lazy"
+                                                className="h-full w-full object-cover object-top"
+                                            />
+                                        </div>
+                                    ) : (
+                                        <div className={`w-16 h-16 rounded-lg bg-gradient-to-br ${project.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                                            <Icon className="h-8 w-8 text-white" />
+                                        </div>
+                                    )}
 
                                     <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-gray-300 transition-colors">
                                         {project.title}

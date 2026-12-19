@@ -74,7 +74,7 @@ const Hero = () => {
                             transition={{ delay: 0.4 }}
                             className="text-gray-400 text-sm sm:text-base md:text-lg mb-6 md:mb-8 leading-relaxed"
                         >
-                            I am a highly motivated and versatile individual, always eager to embrace new challenges and opportunities. With a deep passion for learning, I continuously seek to expand my skills and knowledge to stay ahead in a dynamic environment.
+                            I build web platforms for Sri Lankan businesses, including Ticket Spot for event tickets and AnyRide for vehicle rentals. I am also CTO at SEBS and teach software engineering at NIBM.
                         </motion.p>
 
                         <motion.div
@@ -129,36 +129,9 @@ const Hero = () => {
                         className="relative flex items-end justify-center h-full order-first md:order-last"
                     >
                         <div className="relative w-full max-w-md mx-auto md:ml-auto md:translate-x-12">
-                            {/* Enhanced Decorative glow element - hidden on mobile for performance */}
-                            <motion.div
-                                className="hidden md:block absolute bottom-0 left-1/2 transform -translate-x-1/2 w-96 h-96 bg-gradient-to-br from-blue-500/20 via-purple-500/15 to-transparent rounded-full blur-3xl"
-                                animate={{
-                                    scale: [1, 1.15, 1],
-                                    opacity: [0.3, 0.5, 0.3]
-                                }}
-                                transition={{
-                                    duration: 4,
-                                    repeat: Infinity,
-                                    ease: "easeInOut"
-                                }}
-                            ></motion.div>
-
                             {/* Direct image display - no card */}
                             {!imgError ? (
                                 <div className="relative">
-                                    {/* Subtle glow behind image - hidden on mobile */}
-                                    <motion.div
-                                        className="hidden md:block absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-blue-500/10 to-transparent blur-2xl"
-                                        animate={{
-                                            opacity: [0.3, 0.6, 0.3]
-                                        }}
-                                        transition={{
-                                            duration: 3,
-                                            repeat: Infinity,
-                                            ease: "easeInOut"
-                                        }}
-                                    ></motion.div>
-
                                     <img
                                         src="/profile.png"
                                         alt="Udith Sandaruwan"
@@ -176,36 +149,6 @@ const Hero = () => {
                                     </div>
                                 </div>
                             )}
-
-                            {/* Floating code brackets decoration - hidden on mobile */}
-                            <motion.div
-                                className="hidden md:block absolute -left-8 top-1/4 text-blue-400/15 text-7xl font-mono font-bold"
-                                animate={{
-                                    x: [-8, 0, -8],
-                                    opacity: [0.1, 0.2, 0.1]
-                                }}
-                                transition={{
-                                    duration: 4,
-                                    repeat: Infinity,
-                                    ease: "easeInOut"
-                                }}
-                            >
-                                {'<'}
-                            </motion.div>
-                            <motion.div
-                                className="hidden md:block absolute -right-8 bottom-1/4 text-purple-400/15 text-7xl font-mono font-bold"
-                                animate={{
-                                    x: [8, 0, 8],
-                                    opacity: [0.2, 0.1, 0.2]
-                                }}
-                                transition={{
-                                    duration: 4,
-                                    repeat: Infinity,
-                                    ease: "easeInOut"
-                                }}
-                            >
-                                {'/>'}
-                            </motion.div>
                         </div>
                     </motion.div>
                 </div>
