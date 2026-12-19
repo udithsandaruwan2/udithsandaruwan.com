@@ -9,8 +9,8 @@ const Testimonials = () => {
   return (
     <section className="quotes" aria-label="What students say">
       <div className="wrap quotes-grid">
-        <h2 className="label">From my students</h2>
-        <div className="quotes-body" aria-live="polite">
+        <h2 className="label" data-reveal>From my students</h2>
+        <div className="quotes-body" data-reveal aria-live="polite">
           <figure key={name}>
             <blockquote className={text.length > 160 ? 'is-long' : ''}>“{text}”</blockquote>
             <figcaption>{name}, computing student</figcaption>

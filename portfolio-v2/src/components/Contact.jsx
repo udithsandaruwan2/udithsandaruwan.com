@@ -27,13 +27,13 @@ const Contact = () => {
     <footer className="contact" id="contact">
       {portraits.contact && <img className="contact-image" src={portraits.contact} alt="" loading="lazy" />}
       <div className="wrap contact-grid">
-        <div className="contact-intro">
+        <div className="contact-intro" data-reveal>
           <h2 className="display">Take<br />a <span className="accent">seat</span></h2>
           <p>Tell me what your business needs, or what you want to learn.</p>
           <a className="underlined contact-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
         </div>
 
-        <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={handleSubmit}>
+        <form data-reveal name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={handleSubmit}>
           <input type="hidden" name="form-name" value="contact" />
           <p hidden>
             <label>Leave this empty: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>

@@ -3,6 +3,7 @@ import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Contact from './components/Contact';
 import Home from './pages/Home';
+import { scrollToTarget, useReveals, useSmoothScroll } from './motion';
 import About from './pages/About';
 import Projects from './pages/Projects';
 
@@ -24,21 +25,23 @@ const NotFound = () => (
 const App = () => {
   const { pathname, hash } = useLocation();
 
+  useSmoothScroll();
+  useReveals(pathname);
+
   useEffect(() => {
     document.title = titles[pathname] ?? 'Page not found | Udith Sandaruwan';
   }, [pathname]);
 
   useEffect(() => {
     const target = hash && document.getElementById(hash.slice(1));
-    if (target) target.scrollIntoView();
-    else window.scrollTo({ top: 0, behavior: 'instant' });
+    scrollToTarget(target || null, { immediate: true });
   }, [pathname, hash]);
 
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <Header key={pathname} />
-      <main id="main" tabIndex={-1}>
+      <Header key={`header-${pathname}`} />
+      <main id="main" key={`main-${pathname}`} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

@@ -1,14 +1,9 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import Arrow from './Arrow';
+import Line from './Line';
 import Portrait from './Portrait';
 import { services } from '../data/profile';
-
-const Line = ({ children, index, className = '' }) => (
-  <span className="hero-line">
-    <span className={className} style={{ animationDelay: `${150 + index * 90}ms` }}>{children}</span>
-  </span>
-);
 
 const Hero = () => {
   const ref = useRef(null);

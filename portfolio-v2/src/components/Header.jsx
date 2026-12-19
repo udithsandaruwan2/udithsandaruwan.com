@@ -42,7 +42,7 @@ const Header = () => {
         {open ? 'Close' : 'Menu'}
       </button>
 
-      <div id="menu" className="menu">
+      <div id="menu" className="menu" data-lenis-prevent>
         <ul className="slashed header-socials" aria-label="Socials">
           {socials.map((item) => (
             <li key={item.short}>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Line from '../components/Line';
 import ProjectLinks from '../components/ProjectLinks';
 import { projects } from '../data/projects';
 
@@ -8,8 +9,8 @@ const Projects = () => {
   return (
     <>
       <section className="page-head wrap">
-        <h1 className="display">All <span className="accent">projects</span></h1>
-        <p className="lede">Live platforms, open source and university work.</p>
+        <h1 className="display"><Line index={0}>All <span className="accent">projects</span></Line></h1>
+        <p className="lede enter">Live platforms, open source and university work.</p>
       </section>
 
       <section className="index wrap">
@@ -17,6 +18,7 @@ const Projects = () => {
           {projects.map((project) => (
             <li
               key={project.id}
+              data-reveal
               className={project.id === active.id ? 'is-active' : ''}
               onMouseEnter={() => setActive(project)}
               onFocus={() => setActive(project)}
@@ -32,7 +34,9 @@ const Projects = () => {
           ))}
         </ul>
         <div className="index-preview" aria-hidden="true">
-          {active.preview ? <img src={active.preview} alt="" /> : <span>{active.title}</span>}
+          {active.preview
+            ? <img key={active.id} src={active.preview} alt="" />
+            : <span key={active.id}>{active.title}</span>}
         </div>
       </section>
     </>
