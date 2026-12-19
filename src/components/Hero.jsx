@@ -1,177 +1,60 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, ChevronDown } from 'lucide-react';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import Arrow from './Arrow';
+import Line from './Line';
+import Portrait from './Portrait';
+import { services } from '../data/profile';
 
 const Hero = () => {
-    const scrollToProjects = () => {
-        const element = document.getElementById('projects');
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
+  const ref = useRef(null);
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', still ? '0%' : '18%']);
+  const dim = useTransform(scrollYProgress, [0, 1], [0, 0.75]);
 
-    const [imgError, setImgError] = useState(false);
+  return (
+    <section className="hero" ref={ref}>
+      <motion.div className="hero-image" style={{ y }}>
+        <div className="fill hero-settle">
+          <Portrait slot="hero" mobileSlot="hero-mobile" alt="Udith Sandaruwan in a dark suit, sitting in a teal armchair with a glass of tea" />
+        </div>
+      </motion.div>
+      <div className="hero-shade" aria-hidden="true" />
+      <motion.div className="hero-dim" style={{ opacity: dim }} aria-hidden="true" />
 
-    return (
-        <section id="home" className="min-h-screen h-auto md:h-screen flex items-center justify-center relative overflow-hidden bg-black py-20 md:py-0">
-            {/* Enhanced Dynamic Background */}
-            <div className="absolute inset-0">
-                {/* Main gradient backdrop */}
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-gray-950"></div>
+      <div className="hero-body wrap">
+        <div className="hero-aside">
+          <ul>
+            {services.map((service) => <li key={service.title}>{service.title}</li>)}
+          </ul>
+          <a className="hero-help" href="#services">
+            <span className="underlined">How can I help?</span>
+            <Arrow />
+          </a>
+        </div>
 
-                {/* Animated gradient orbs - hidden on mobile for performance */}
-                <div className="hidden md:block absolute top-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-                <div className="hidden md:block absolute bottom-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-                <div className="hidden md:block absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-3xl"></div>
-
-                {/* Grid pattern overlay - simplified on mobile */}
-                <div className="absolute inset-0 opacity-[0.03] hidden md:block" style={{
-                    backgroundImage: `linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)`,
-                    backgroundSize: '50px 50px'
-                }}></div>
-            </div>
-
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-                <div className="grid md:grid-cols-[1fr_1.5fr] gap-8 md:gap-12 items-center">
-                    {/* Left content */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="text-left md:text-left text-center"
-                    >
-                        <motion.h2
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.1 }}
-                            className="text-gray-400 text-base md:text-lg mb-3 md:mb-4"
-                        >
-                            Hello, I'm
-                        </motion.h2>
-
-                        <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.2 }}
-                            className="text-4xl sm:text-5xl md:text-7xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent leading-tight"
-                        >
-                            Udith Sandaruwan
-                        </motion.h1>
-
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.3 }}
-                            className="text-xl sm:text-2xl md:text-3xl text-gray-300 mb-4 md:mb-6 space-y-1 md:space-y-2"
-                        >
-                            <p>Full Stack Developer</p>
-                            <p className="text-lg sm:text-xl text-gray-400">Software Engineer</p>
-                        </motion.div>
-
-                        <motion.p
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.4 }}
-                            className="text-gray-400 text-sm sm:text-base md:text-lg mb-6 md:mb-8 leading-relaxed"
-                        >
-                            I build web platforms for Sri Lankan businesses, including Ticket Spot for event tickets and AnyRide for vehicle rentals. I am also CTO at SEBS and teach software engineering at NIBM.
-                        </motion.p>
-
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.5 }}
-                            className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4 mb-6 md:mb-8 justify-center md:justify-start"
-                        >
-                            <a
-                                href="#projects"
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    scrollToProjects();
-                                }}
-                                className="px-6 sm:px-8 py-2.5 sm:py-3 bg-white text-black rounded-lg hover:bg-gray-200 transition-all transform hover:scale-105 font-semibold text-center text-sm sm:text-base"
-                            >
-                                View My Work
-                            </a>
-                            <a
-                                href="https://drive.google.com/file/d/1of9KrHDy5HOBGd_65snI3_4YbsUrQTir/view?usp=sharing"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-6 sm:px-8 py-2.5 sm:py-3 border-2 border-white text-white rounded-lg hover:bg-white hover:text-black transition-all transform hover:scale-105 font-semibold text-center text-sm sm:text-base"
-                            >
-                                View CV
-                            </a>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.6 }}
-                            className="flex gap-4 md:gap-6 justify-center md:justify-start"
-                        >
-                            <a href="https://github.com/udithsandaruwan2" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                                <Github className="h-5 w-5 md:h-6 md:w-6" />
-                            </a>
-                            <a href="https://www.linkedin.com/in/udithsandaruwan/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                                <Linkedin className="h-5 w-5 md:h-6 md:w-6" />
-                            </a>
-                            <a href="mailto:info.dev.udith@gmail.com" className="text-gray-400 hover:text-white transition-colors">
-                                <Mail className="h-5 w-5 md:h-6 md:w-6" />
-                            </a>
-                        </motion.div>
-                    </motion.div>
-
-                    {/* Right side - Photo */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="relative flex items-end justify-center h-full order-first md:order-last"
-                    >
-                        <div className="relative w-full max-w-md mx-auto md:ml-auto md:translate-x-12">
-                            {/* Direct image display - no card */}
-                            {!imgError ? (
-                                <div className="relative">
-                                    <img
-                                        src="/profile.png"
-                                        alt="Udith Sandaruwan"
-                                        onError={() => setImgError(true)}
-                                        className="relative w-full h-auto max-h-[60vh] md:max-h-[100vh] object-contain object-bottom drop-shadow-2xl scale-125 md:scale-150"
-                                    />
-                                </div>
-                            ) : (
-                                <div className="aspect-[3/4] w-full bg-gradient-to-br from-gray-700/50 to-gray-900/50 rounded-2xl flex items-center justify-center">
-                                    <div className="text-center">
-                                        <div className="w-32 h-32 mx-auto mb-4 rounded-full bg-white/10 flex items-center justify-center">
-                                            <span className="text-6xl">👨‍💻</span>
-                                        </div>
-                                        <p className="text-gray-500 text-sm">Your Photo Here</p>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    </motion.div>
-                </div>
-            </div>
-
-            {/* Scroll indicator */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8, duration: 1 }}
-                className="absolute bottom-4 md:bottom-8 left-1/2 transform -translate-x-1/2"
-            >
-                <motion.div
-                    animate={{ y: [0, 10, 0] }}
-                    transition={{ repeat: Infinity, duration: 1.5 }}
-                    className="cursor-pointer"
-                    onClick={scrollToProjects}
-                >
-                    <ChevronDown className="h-6 w-6 md:h-8 md:w-8 text-gray-400" />
-                </motion.div>
-            </motion.div>
-        </section>
-    );
+        <div className="hero-foot">
+          <div className="hero-title">
+            <p className="hero-hi">Hi there! This is</p>
+            <p className="hero-name">Udith <span>Sandaruwan</span></p>
+            <h1 className="display" aria-label="Software for Sri Lankan business">
+              <Line index={0}>Software</Line>
+              <Line index={1}>For Sri <span className="mobile-break">Lankan</span></Line>
+              <Line index={2} className="accent">Business</Line>
+            </h1>
+          </div>
+          <a className="hero-scroll" href="#intro">(Scroll down)</a>
+          <div className="hero-bio">
+            <p>I’m a full stack developer. I built Ticket Spot for event tickets and AnyRide for vehicle rentals.</p>
+            <ul className="hero-roles">
+              <li><a href="https://sebslabs.com" target="_blank" rel="noopener noreferrer">CTO, SEBS</a></li>
+              <li>Visiting tutor, NIBM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Hero;

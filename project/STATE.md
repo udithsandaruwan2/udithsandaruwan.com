@@ -44,6 +44,7 @@ G0 and G1 drafts are ready and proposed together. No product code until G4 is ap
 
 | Date | Decision | ADR |
 |---|---|---|
+| 2026-12-20 | Owner approved replacing the live site with the new portfolio and pushing `main`. It moved from `portfolio-v2/` to the repo root; the old site and its demo login, register and dashboard pages were removed (last version: `6e374b9`) | — |
 | 2026-12-20 | Owner approved promoting `portfolio-v2/` through the frontend track to `main`, ahead of G4 | — |
 | 2026-12-20 | Owner requested a second portfolio design directly, ahead of G4. It lives in `portfolio-v2/` (port 5180); the live site at the repo root is unchanged and nothing is deployed | — |
 | 2026-12-19 | Owner requested content updates and small refinements directly, ahead of G4, and approved release to `main` | — |
