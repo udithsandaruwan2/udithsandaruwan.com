@@ -125,7 +125,7 @@ Only `name` + `description` are always visible. Load the body when the trigger m
 - Frontend profile: `.agents/profiles/web-react-vite-netlify.md` (repo facts above win over its pnpm/TypeScript defaults)
 - Backend: none exists. Planned default if approved: `apps/api`, `.agents/profiles/api-python-django.md`
 - Contact form uses Netlify Forms; keep the hidden form in `index.html` in sync with `src/components/Contact.jsx`.
-- Auth and dashboard are mock/demo only. Never treat them as access control.
+- Photos load by file name from `src/portraits/` (prompts: `project/image-prompts.md`). There is no login or dashboard.
 - `dist/` is committed but generated: never hand-edit it.
 - Never touch: `.netlify/`, `.env*`, `graphify-out/`, generated adapters, secrets
 - Stack summary: `project/rules/stack.md`. Git detail: `docs/07-git-workflow.md`
